@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Bhavu</title>
+  <style>
+    :root {
+      --bg-dark: #0e0714;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --border-glow: rgba(255, 182, 193, 0.35);
+      --rose: #ff7aa2;
+      --gold: #ffd180;
+      --text-main: #fff6f9;
+      --text-muted: #e2c8d2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2d113d 0%, var(--bg-dark) 72%);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 122, 162, 0.45);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 18px 68px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 16px 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 122, 162, 0.16);
+      border: 1px solid var(--border-glow);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      background: linear-gradient(90deg, #ffd180, #ff7aa2, #ffe3ec);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.06rem;
+    }
+
+    .cover-wrap {
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 209, 128, 0.25), rgba(255, 122, 162, 0.22));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .cover-caption {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    section {
+      margin-top: 44px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      padding: 28px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .timeline, .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .tl-card, .reason-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 182, 193, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .tl-card h3, .reason-card h3 {
+      color: var(--rose);
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .media-card {
+      background: #1a0d24;
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      text-align: center;
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 13px;
+      display: block;
+      background: #09040d;
+    }
+
+    .media-caption {
+      margin-top: 9px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 122, 162, 0.1);
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .promise-item:hover { transform: translateY(-2px); }
+    .promise-item.done {
+      background: rgba(255, 209, 128, 0.2);
+      border-color: var(--gold);
+    }
+
+    .letter-box {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff7aa2, #ffb38a);
+      color: #19081c;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 122, 162, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .open-btn:hover { transform: scale(1.04); }
+
+    .letter {
+      display: none;
+      text-align: left;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 209, 128, 0.3);
+      font-size: 1.05rem;
+    }
+
+    .letter.open { display: block; animation: fadeIn 0.6s ease; }
+    .letter p + p { margin-top: 12px; }
+
+    .toast-box {
+      margin-top: 38px;
+      text-align: center;
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 122, 162, 0.18), rgba(255, 209, 128, 0.14));
+      border: 1px solid var(--border-glow);
+    }
+
+    .toast-box h3 { color: var(--gold); font-size: 1.4rem; margin-bottom: 8px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 42px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <main class="container">
+    <header class="hero reveal">
+      <div class="badge">12:00 AM • Welcome 2027</div>
+      <h1>Happy New Year 2027, Bhavu!</h1>
+      <p>
+        2026 ni best moment tu hati, ane 2027 no sabse mota promise hu chhu—hamesha sathe,
+        mari Bhavu, Valudi ane Diku.
+      </p>
+
+      <div class="cover-wrap">
+        <img src="1000236204.jpg" alt="Bhavu and me cover photo" />
+        <div class="cover-caption">Cover Frame • 2026 ni sabse sweet yaad ❤️</div>
+      </div>
+    </header>
+
+    <section class="reveal">
+      <h2 class="section-title">2026 Aapda Mate Kevu Rahyu?</h2>
+      <p class="section-sub">Naana jaghda, mota hasya, ane badha thi vadhu taro sath</p>
+      <div class="timeline">
+        <div class="tl-card">
+          <h3>Best Moment</h3>
+          <p>Tari sathe spend karelo har ek minute—jyare tu nakhra kare ane pachhi smile aape.</p>
+        </div>
+        <div class="tl-card">
+          <h3>Tofani Masti</h3>
+          <p>Valudi ane Diku bani ne tari badhi harkato e aakha varsh ne special banavyu.</p>
+        </div>
+        <div class="tl-card">
+          <h3>2027 Plans</h3>
+          <p>Nava trips, mast photos, sapna pura karva ane darek situation ma ekbija no hath.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Mari Nakhrali &amp; Tofani Bhavu na Vakhan</h2>
+      <p class="section-sub">Live photos &amp; silent reels—continuous chalata rehse</p>
+
+      <div class="gallery-grid">
+        <div class="media-card">
+          <img src="1000236209.jpg" alt="Memory 1" />
+          <div class="media-caption">Cute cheek-squeeze moments 💕</div>
+        </div>
+        <div class="media-card">
+          <img src="1000236210.jpg" alt="Memory 2" />
+          <div class="media-caption">Tofani Diku sathe best vibe ✨</div>
+        </div>
+        <div class="media-card">
+          <img src="1000236203.jpg" alt="Memory 3" />
+          <div class="media-caption">Mari sundar Bhavu 🌿</div>
+        </div>
+        <div class="media-card">
+          <video src="1000236208.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Reel 1 • Nakhrali smile</div>
+        </div>
+        <div class="media-card">
+          <video src="1000236299.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Reel 2 • Pure masti</div>
+        </div>
+        <div class="media-card">
+          <video src="1000236301.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Reel 3 • Dil khush kari de</div>
+        </div>
+        <div class="media-card">
+          <video src="1000236298.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Reel 4 • Unforgettable vibe</div>
+        </div>
+        <div class="media-card">
+          <video src="1000236294.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Reel 5 • Forever favorite</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">3 Things Hu Tara Ma Sabse Vadhu Love Karu Chhu</h2>
+      <p class="section-sub">Dil thi ekdum sachhi vaat</p>
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <h3>1. Tara Nakhra</h3>
+          <p>Gussa thaine pan je rite tu manave chhe ne, e joi ne badho stress bhulai jay.</p>
+        </div>
+        <div class="reason-card">
+          <h3>2. Tari Smile</h3>
+          <p>Ek smile thi aakho divas bright thai jay—mari favorite view.</p>
+        </div>
+        <div class="reason-card">
+          <h3>3. Taro Sath</h3>
+          <p>Darek chhoti-moti vaat ma taro support ane saath j mari sabse moti taqat chhe.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">2027 Na Promises</h2>
+      <p class="section-sub">Tap kari ne darek promise lock kar</p>
+      <div class="promises">
+        <div class="promise-item" onclick="this.classList.toggle('done')">
+          <span>💖</span><span>Game te thay, hamesha sathe rehsu</span>
+        </div>
+        <div class="promise-item" onclick="this.classList.toggle('done')">
+          <span>✈️</span><span>2027 ma nava places par ફરવા જશું</span>
+        </div>
+        <div class="promise-item" onclick="this.classList.toggle('done')">
+          <span>🤝</span><span>Gussa thashe to pan vaat bandh nahi kariye</span>
+        </div>
+        <div class="promise-item" onclick="this.classList.toggle('done')">
+          <span>🌟</span><span>Ekbija na dreams ma full support</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Dil Thi Ek Note</h2>
+      <div class="letter-box">
+        <button class="open-btn" onclick="toggleLetter()">Open My Dil 💌</button>
+        <div class="letter" id="loveLetter">
+          <p>Happy New Year 2027, mari Bhavu!</p>
+          <p>
+            2026 ma je pan thayu hoy, pan tu mari sathe hati e j mari sabse moti khushi chhe.
+            Aankho ma sapna ane dil ma bas taru naam—2027 ma aapde badhu sathe achieve karsu.
+          </p>
+          <p>Love you so much, mari Valudi ane Diku! ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast-box reveal">
+      <h3>Cheers to 2027 — Only Us 🥂✨</h3>
+      <p>12:00 AM nu pehlu wish tara mate, ane aakhu varsh tara naam.</p>
+    </div>
+
+    <footer>
+      Made with ❣️ specially for mariiii valiii-valiii and dayiii-dayiii VALUDIIII
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll("video").forEach((vid) => {
+      vid.muted = true;
+      vid.play().catch(() => {});
+    });
+
+    function toggleLetter() {
+      document.getElementById("loveLetter").classList.toggle("open");
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Floating hearts
+    const heartsWrap = document.getElementById("floatingHearts");
+    const heartSymbols = ["♥", "♡", "💕", "✨"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "heart-float";
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.fontSize = (14 + Math.random() * 16) + "px";
+      span.style.animationDuration = (9 + Math.random() * 9) + "s";
+      span.style.animationDelay = (Math.random() * 8) + "s";
+      heartsWrap.appendChild(span);
+    }
+
+    // Fireworks
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnBurst(x, y) {
+      const colors = ["#ff7aa2", "#ffd180", "#ffe3ec", "#c792ea", "#80cbc4"];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36;
+        const speed = 1.5 + Math.random() * 3.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 2 + Math.random() * 2.5
+        });
+      }
+    }
+
+    setInterval(() => {
+      spawnBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.55);
+    }, 1100);
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha *= 0.965;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
